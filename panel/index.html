@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAJ WEB SYSTEM PANEL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#e5e7eb;font-family:Arial}
+header{padding:22px;background:#111c30;border-bottom:1px solid #26364f}
+h2{color:#38bdf8}
+main{padding:20px;max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#17243a;padding:22px;border-radius:14px;border:1px solid #26364f}
+.value{font-size:23px;font-weight:bold;color:#4ade80}
+small{color:#94a3b8}
+button{background:#0284c7;color:white;border:0;padding:12px 18px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h2>TAJ WEB SYSTEM</h2>
+<small>PRIVATE HOSTING CONTROL PANEL</small>
+</header>
+<main>
+<h2>Dashboard</h2>
+<p>Вазъи сервер: <span id="status">Санҷиш...</span></p>
+<div class="grid">
+<div class="card"><h3>Websites</h3><div class="value" id="sites">—</div></div>
+<div class="card"><h3>Files</h3><div class="value" id="files">—</div></div>
+<div class="card"><h3>Storage Used</h3><div class="value" id="used">—</div></div>
+<div class="card"><h3>Storage Free</h3><div class="value" id="free">—</div></div>
+</div>
+<br>
+<button onclick="loadStatus()">Навсозӣ</button>
+</main>
+<script>
+function size(n){
+ const units=['B','KB','MB','GB','TB'];
+ let i=0;
+ while(n>=1024 && i<4){n/=1024;i++}
+ return n.toFixed(1)+' '+units[i];
+}
+async function loadStatus(){
+ try{
+  const r=await fetch('/api/status');
+  if(!r.ok)throw Error('API error');
+  const d=await r.json();
+  document.getElementById('status').textContent='● Online';
+  document.getElementById('sites').textContent=d.websites;
+  document.getElementById('files').textContent=d.uploads;
+  document.getElementById('used').textContent=size(d.storage_used);
+  document.getElementById('free').textContent=size(d.storage_free);
+ }catch(e){
+  document.getElementById('status').textContent='Хато: '+e.message;
+ }
+}
+loadStatus();
+</script>
+</body>
+</html>
