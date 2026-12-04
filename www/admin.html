@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAJ BUILDER — Admin Panel</title>
+<style>
+:root{--bg:#08111f;--panel:#101e32;--panel2:#142640;--gold:#e8bd61;--blue:#39a9ff;--text:#edf4ff;--muted:#9aabc2;--line:#263b56;--red:#ff7777;--green:#72d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#132844 0,#08111f 55%);color:var(--text);font:15px Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,#d6a94e,#f3d68e);color:#172033;font-weight:700}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#091626;color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.wrap{max-width:1050px;margin:auto;padding:22px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px}.brand strong{display:block;letter-spacing:1px}.brand small{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#12233a,#0d192b);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 50px #0005}
+.login{max-width:420px;margin:8vh auto}.login h1{font-size:23px;margin:4px 0 8px}.muted{color:var(--muted);line-height:1.5}.field{margin:16px 0}.field label{display:block;margin-bottom:7px;color:#cbd8e8;font-size:13px}.error{color:var(--red);min-height:20px;margin-top:10px}.notice{border:1px solid #806a38;background:#342b19;color:#f4d99a;border-radius:10px;padding:12px;font-size:12px;line-height:1.5;margin-top:16px}
+#app{display:none}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top h1{font-size:23px;margin:0}.tag{color:var(--gold);font-size:12px;letter-spacing:1.4px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat{background:#0b192b;border:1px solid var(--line);border-radius:13px;padding:17px}.stat b{font-size:25px;color:var(--gold);display:block;margin-top:7px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#1a2c45;color:#dce8f8;border:1px solid var(--line)}.tabs button.active{background:var(--gold);color:#172033}.section{display:none}.section.active{display:block}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{padding:13px;border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#0a1829}.item small{color:var(--muted)}.danger{background:#592b35;color:white}.secondary{background:#1b3654;color:#e5f1ff;border:1px solid #315477}.empty{color:var(--muted);padding:16px 0}.footer{color:#71849c;text-align:center;font-size:12px;margin:24px 0}
+@media(max-width:650px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.panel{padding:17px}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="brand"><div class="mark">TB</div><div><strong>TAJ BUILDER APP COMPANY</strong><small>Private administration preview</small></div></div>
+
+ <section id="login" class="panel login">
+  <div class="tag">ADMIN ACCESS</div>
+  <h1>Воридшавӣ ба Admin Panel</h1>
+  <p class="muted">Ин панели намоишии маҳаллӣ барои идоракунии каталоги TAJ BUILDER STORE аст.</p>
+  <div class="field"><label for="pass">Рамзи воридшавӣ</label><input id="pass" type="password" placeholder="Рамзро ворид кунед" autocomplete="current-password"></div>
+  <button id="loginBtn" style="width:100%">Ворид шудан</button>
+  <div id="err" class="error" aria-live="polite"></div>
+  <div class="notice"><b>Муҳим:</b> воридшавӣ ва идоракунии каталог тавассути сервер иҷро мешавад. Ин версия барои санҷиши маҳаллӣ пешбинӣ шудааст.</div>
+ </section>
+
+ <main id="app">
+  <div class="top"><div><div class="tag">CONTROL CENTER</div><h1>Панели идоракунӣ</h1><p class="muted">Хуш омадед ба маркази идоракунии TAJ BUILDER.</p></div><button class="secondary" id="logout">Баромадан</button></div>
+  <div class="grid">
+   <div class="stat">Барномаҳо дар каталог<b id="count">0</b></div>
+   <div class="stat">Ҳолати панел<b style="font-size:17px;color:var(--green)">SERVER CONNECTED</b></div>
+   <div class="stat">Забонҳои сомона<b style="font-size:17px">TG · RU · EN</b></div>
+  </div>
+  <nav class="tabs">
+   <button class="active" data-tab="products">Барномаҳо</button>
+   <button data-tab="site">Маълумоти сомона</button>
+   <button data-tab="settings">Танзимот</button>
+  </nav>
+  <section id="products" class="section active panel">
+   <h2>Идоракунии барномаҳо</h2><p class="muted">Маълумоти барнома ва файли APK дар сервер нигоҳ дошта мешаванд.</p>
+   <div class="field"><label>Номи барнома</label><input id="pname" placeholder="Масалан: TAJ BUILDER STUDIO"></div>
+   <div class="field"><label>Тавсифи кӯтоҳ</label><textarea id="pdesc" rows="3" placeholder="Дар бораи барнома..."></textarea></div>
+   <div class="field"><label for="pversion">Версияи барнома</label><input id="pversion" type="text" maxlength="40" placeholder="Масалан: 1.0.0"></div>
+    <div class="field"><label for="pcategory">Категория</label><select id="pcategory"><option value="Android">Android</option><option value="Tools">Tools</option><option value="Games">Games</option><option value="Builder">Builder</option><option value="Other" selected>Other</option></select></div>
+    <div class="field"><label>Файли APK-и тайёр</label><input id="apkfile" type="file" accept=".apk,application/vnd.android.package-archive"></div>
+   <p class="muted">Файли APK ба сервери маҳаллӣ бор карда мешавад. Категория ҳамроҳи маълумоти барнома сабт мегардад.</p>
+   <div class="row"><button id="add">Илова кардан</button><button class="secondary" id="clear">Тоза кардани рӯйхат</button></div>
+   <div id="list"></div>
+  </section>
+  <section id="site" class="section panel">
+   <h2>Маълумоти сомона</h2><p class="muted">Ин майдонҳо танҳо барои санҷиши маҳаллӣ ҳастанд.</p>
+   <div class="field"><label>Номи ширкат</label><input id="company" value="TAJ BUILDER APP COMPANY"></div>
+   <div class="field"><label>Шиор</label><input id="slogan" value="Build • Create • Innovate • Grow"></div>
+   <button id="saveSite">Нигоҳ доштани маълумот</button><p id="siteMsg" class="muted"></p>
+  </section>
+  <section id="settings" class="section panel">
+   <h2>Танзимот</h2>
+   <p class="muted">Каталог ва файлҳои APK дар ҷузвдонҳои data/ ва uploads/ дар сервер нигоҳ дошта мешаванд.</p>
+   <button class="secondary" id="export">Содироти рӯйхати барномаҳо (JSON)</button>
+   <div class="notice">Ин насб барои санҷиши маҳаллӣ аст. Серверро танҳо дар 127.0.0.1 нигоҳ доред ва онро ба интернет дастрас накунед.</div>
+  </section>
+ </main>
+ <div class="footer">TAJ BUILDER APP COMPANY · ADMIN PANEL PREVIEW · v0.1</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+
+async function enter(){
+ const password = $('pass').value;
+ $('err').textContent = '';
+ $('loginBtn').disabled = true;
+ try {
+  const r = await fetch('/api/login', {
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({password})
+  });
+  const data = await r.json();
+  if(!r.ok) throw Error(data.error || 'Воридшавӣ рад шуд');
+  $('login').style.display='none';
+  $('app').style.display='block';
+  $('pass').value='';
+  render();
+  loadSite();
+ } catch(e) {
+  $('err').textContent=e.message;
+ } finally {
+  $('loginBtn').disabled=false;
+ }
+}
+$('loginBtn').addEventListener('click',enter);
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+
+$('logout').onclick=async()=>{
+ try { await fetch('/api/logout',{method:'POST'}); } catch(e) {}
+ $('app').style.display='none';
+ $('login').style.display='block';
+ $('pass').value='';
+};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+
+async function apiApps(){
+ const r=await fetch('/api/apps');
+ if(!r.ok) throw Error('Server error');
+ return await r.json();
+}
+async function render(){
+ try{
+  const a=await apiApps();
+  $('count').textContent=a.length;
+  $('list').innerHTML=a.length?a.map((p,i)=>`<div class="item"><b>${escapeHtml(p.name)}</b><p>${escapeHtml(p.desc||'')}</p><small>Категория: ${escapeHtml(p.category||'Other')} · Версия: ${escapeHtml(p.version||'—')} · APK: ${escapeHtml(p.apkName)}</small> <button class="danger" data-del="${escapeHtml(p.id)}" style="float:right;padding:7px 10px">Нест кардан</button><div style="clear:both"></div></div>`).join(''):'<div class="empty">Ҳоло ягон барнома илова нашудааст.</div>';
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+   if(!confirm('Ин барнома ва APK нест карда шавад?'))return;
+   const r=await fetch('/api/apps/'+b.dataset.del,{method:'DELETE'});
+   if(!r.ok){alert('Нест карда нашуд');return}
+   render();
+  });
+ }catch(e){$('list').textContent='Хатои пайвастшавӣ ба сервер: '+e.message}
+}
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+$('add').onclick=async()=>{
+ const name=$('pname').value.trim();
+ const desc=$('pdesc').value.trim();
+ const category=$('pcategory').value;
+ const version=$('pversion').value.trim();
+ const file=$('apkfile').files[0];
+ if(!name){alert('Номи барномаро нависед.');return}
+ if(!file){alert('Файли APK-ро интихоб кунед.');return}
+ if(!file.name.toLowerCase().endsWith('.apk')){alert('Фақат файли APK.');return}
+ if(file.size>140*1024*1024){alert('Файл аз ҳад калон аст.');return}
+ const reader=new FileReader();
+ reader.onload=async()=>{
+  try{
+   const encoded=reader.result.split(',')[1];
+   const r=await fetch('/api/apps',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name,desc,category,version,filename:file.name,file:encoded})
+   });
+   const result=await r.json();
+   if(!r.ok)throw Error(result.error||'Upload failed');
+   $('pversion').value='';
+   $('pname').value='';
+   $('pdesc').value='';
+   $('pcategory').value='Other';
+   $('apkfile').value='';
+   alert('APK ба сервер бор карда шуд!');
+   render();
+  }catch(e){alert('Хатои боркунӣ: '+e.message)}
+ };
+ reader.onerror=()=>alert('Хатои хондани файл');
+ reader.readAsDataURL(file);
+};
+$('clear').onclick=async()=>{if(confirm('Ҳамаи барномаҳо нест шаванд?')){const a=await apiApps();for(const p of a){await fetch('/api/apps/'+p.id,{method:'DELETE'})}render()}};
+async function loadSite(){try{const r=await fetch('/api/site');if(!r.ok)throw Error();const s=await r.json();$('company').value=s.company||'';$('slogan').value=s.slogan||'';}catch(e){$('siteMsg').textContent='Маълумоти сомона бор нашуд.'}}
+$('saveSite').onclick=async()=>{try{const r=await fetch('/api/site',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:$('company').value,slogan:$('slogan').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Save failed');$('siteMsg').textContent='Маълумот дар сервер нигоҳ дошта шуд.';}catch(e){$('siteMsg').textContent='Хато: '+e.message}};
+$('export').onclick=async()=>{const a=await apiApps();const blob=new Blob([JSON.stringify(a,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='taj-builder-products.json';x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+</script>
+</body>
+</html>
