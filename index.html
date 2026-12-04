@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="TAJ BUILDER APP COMPANY — Build, Create, Innovate, Grow.">
+<title>TAJ BUILDER APP COMPANY</title>
+<style>
+:root{--bg:#061226;--panel:#0b1b34;--panel2:#102441;--gold:#e9b84d;--gold2:#ffdc83;--blue:#168cff;--text:#f5f7fb;--muted:#a9b8cc;--line:rgba(255,255,255,.1);--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 5%,rgba(22,140,255,.16),transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(6,18,38,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#ffdc83,#bd8423 55%,#f6d77e);color:#071326;font-weight:950;font-size:20px;box-shadow:0 6px 24px #dba63b44}.brand small{display:block;font-size:9px;letter-spacing:.19em;color:var(--muted);font-weight:700}.links{display:flex;align-items:center;gap:25px;color:#c4d0df;font-size:13px}.links a:hover{color:var(--gold2)}.actions{display:flex;gap:9px;align-items:center}.lang{background:#102441;border:1px solid var(--line);color:white;border-radius:9px;padding:9px 10px;font-weight:700}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:9px}
+.hero{padding:90px 0 78px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #168cff33;border-radius:50%;right:-120px;top:20px;box-shadow:0 0 0 35px #168cff09,0 0 0 75px #168cff07;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;position:relative;z-index:1}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.04;letter-spacing:-.045em;margin:17px 0 20px}.hero h1 span{color:var(--gold)}.hero p{max-width:590px;color:var(--muted);font-size:17px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:10px;font-weight:800;font-size:13px;border:1px solid var(--line);transition:.2s}.btn.primary{background:linear-gradient(135deg,var(--gold2),#c48b2c);color:#08152a;border:0}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.hero-art{min-height:370px;display:grid;place-items:center;position:relative}.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#174c80,#0a1a33 62%,#061226 70%);border:1px solid #248cff66;box-shadow:0 0 70px #087bdf33,inset 0 0 50px #168cff22;position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:-25px;border:1px solid #d9a94066;border-radius:50%;transform:rotate(-25deg) scaleY(.32)}.orb:after{transform:rotate(45deg) scaleY(.32);border-color:#168cff88}.tb{font-size:120px;font-weight:950;letter-spacing:-.12em;background:linear-gradient(135deg,#fff2bd,#d69b2e 45%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 15px 35px #0008}.orbit-tag{position:absolute;bottom:14px;right:0;background:#102441;border:1px solid var(--line);padding:11px 15px;border-radius:12px;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.12em}
+section{padding:76px 0}.section-head{max-width:650px;margin-bottom:34px}.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:10px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:25px;border-radius:16px;background:linear-gradient(145deg,#102441,#0a1930);border:1px solid var(--line);min-height:190px}.icon{width:44px;height:44px;border-radius:12px;background:#e9b84d1a;color:var(--gold2);display:grid;place-items:center;font-size:21px;margin-bottom:18px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}.about-box{border:1px solid #d9a94055;border-radius:18px;padding:34px;background:linear-gradient(145deg,#102441,#08162b);text-align:center}.about-box strong{display:block;font-size:40px;color:var(--gold2)}.about-box span{color:var(--muted);font-size:12px;letter-spacing:.15em}.about-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.checks span{font-size:13px;color:#d9e2ef}.checks span:before{content:"✓";color:var(--gold2);font-weight:900;margin-right:8px}
+.store{border:1px solid #d9a94055;border-radius:20px;padding:32px;background:radial-gradient(ellipse at 90% 0%,#17457966,transparent 45%),#0b1b34;display:flex;align-items:center;justify-content:space-between;gap:30px}.store h2{margin:5px 0 10px;font-size:30px}.store p{color:var(--muted);max-width:650px;margin:0}
+.store-tools{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}.store-search{width:100%}.store-tools input,.store-tools select{flex:1;min-width:190px;background:#102441;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--text);font:inherit;outline:none}.store-tools input:focus,.store-tools select:focus{border-color:var(--gold)}.store-tools input::placeholder{color:#91a3ba}.store-count{color:var(--muted);font-size:13px}.store-category{display:inline-block;margin:12px 0 8px;padding:4px 9px;border:1px solid #d9a94066;border-radius:20px;color:var(--gold2);font-size:11px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-card{padding:25px;border:1px solid var(--line);border-radius:16px;background:#0b1b34}.contact-card p{color:var(--muted);font-size:14px}.contact-note{border-left:3px solid var(--gold);padding:12px 15px;background:#e9b84d10;color:#c9d4e3;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:#08172d;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.hero-grid,.about{grid-template-columns:1fr}.hero{padding:65px 0 45px}.hero-art{min-height:300px}.cards{grid-template-columns:1fr 1fr}.store{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 28px))}.brand{font-size:12px}.brand small{font-size:8px}.mark{width:38px;height:38px}.cards,.contact-grid{grid-template-columns:1fr}.hero p{font-size:15px}.hero-art{min-height:260px}.tb{font-size:95px}.checks{grid-template-columns:1fr}.store{padding:23px}}
+.details-backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.76);display:grid;place-items:center;padding:18px}
+.details-backdrop[hidden]{display:none}
+.details-panel{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;padding:28px;border-radius:20px;background:linear-gradient(145deg,#102441,#071326);border:1px solid var(--line);box-shadow:0 24px 80px #0009}
+.details-close{position:absolute;right:14px;top:10px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#172b47;color:var(--text);font-size:25px;cursor:pointer}
+.details-icon{width:58px;height:58px;font-size:27px;margin-bottom:16px}
+.details-panel h2{margin:0 48px 10px 0}
+.details-description{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}
+.details-meta{display:grid;gap:8px;padding:14px 0 20px;color:var(--muted);font-size:13px}
+.card{cursor:pointer}
+.card .btn{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">TB</span><span>TAJ BUILDER<small>APP COMPANY</small></span></a>
+<nav class="links" id="navlinks"><a href="#home" data-i="navHome">Асосӣ</a><a href="#about" data-i="navAbout">Дар бораи мо</a><a href="#services" data-i="navServices">Хизматҳо</a><a href="#products" data-i="navProducts">Маҳсулот</a><a href="#contact" data-i="navContact">Тамос</a></nav>
+<div class="actions"><select class="lang" id="language" aria-label="Language"><option value="tg">TG</option><option value="ru">RU</option><option value="en">EN</option></select><button class="menu" id="menu" aria-label="Open menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow" data-i="eyebrow">ШИРКАТИ ТЕХНОЛОГИИ</div><h1>TAJ BUILDER<br><span>APP COMPANY</span></h1><p data-i="heroText">Мо идеяҳоро ба маҳсулоти рақамӣ табдил медиҳем. Сохтан, эҷод кардан, навоварӣ ва рушд — рисолати мост.</p><div class="buttons"><a class="btn primary" href="#products" data-i="explore">Маҳсулоти мо</a><a class="btn" href="#contact" data-i="contactUs">Бо мо тамос гиред</a></div></div>
+<div class="hero-art"><div class="orb"><div class="tb">TB</div></div><div class="orbit-tag">BUILD • CREATE • INNOVATE</div></div>
+</div></section>
+<section id="about"><div class="wrap about"><div class="about-box"><strong>TB</strong><span>BUILD • CREATE • GROW</span></div><div class="about-copy"><div class="eyebrow" data-i="aboutEyebrow">ДАР БОРАИ ШИРКАТ</div><div class="section-head"><h2 data-i="aboutTitle">Технология барои идеяҳои бузург</h2><p data-i="aboutText">TAJ BUILDER APP COMPANY бренди мустақилест, ки ба сохтани барномаҳо, абзорҳои рақамӣ ва хизматрасониҳои технологӣ равона шудааст.</p></div><div class="checks"><span data-i="check1">Тарҳи муосир</span><span data-i="check2">Истифодаи осон</span><span data-i="check3">Рушди пайваста</span><span data-i="check4">Диққат ба амният</span></div></div></div></section>
+<section id="services"><div class="wrap"><div class="section-head"><div class="eyebrow" data-i="servicesEyebrow">МО ЧӢ МЕСОЗЕМ</div><h2 data-i="servicesTitle">Хизматҳо ва имкониятҳо</h2><p data-i="servicesText">Аз идея то маҳсулоти рақамӣ — қадам ба қадам.</p></div><div class="cards">
+<article class="card"><div class="icon">⌘</div><h3 data-i="service1">Сохтани барномаҳо</h3><p data-i="service1d">Барномаҳои Android ва абзорҳои рақамӣ барои вазифаҳои гуногун.</p></article>
+<article class="card"><div class="icon">▣</div><h3 data-i="service2">Builder Studio</h3><p data-i="service2d">Муҳити корӣ барои сохтани лоиҳаҳо ва маҳсулоти вебӣ.</p></article>
+<article class="card"><div class="icon">⬡</div><h3 data-i="service3">Мағозаи барномаҳо</h3><p data-i="service3d">Платформаи оянда барои муаррифӣ ва паҳн кардани барномаҳо.</p></article>
+</div></div></section>
+<section id="products"><div class="wrap"><div class="store"><div><div class="eyebrow" data-i="productsEyebrow">МАҲСУЛОТИ МО</div><h2>TAJ BUILDER STORE</h2><p data-i="storeText">Мағозаи шахсии мо дар ҳоли таҳия аст. Дар он барномаҳо, тавсиф, версияҳо ва имкони боргирии файлҳои санҷидашуда ҷой дода мешаванд.</p></div><span class="btn primary" data-i="comingSoon">Ба зудӣ</span></div><div class="store-tools"><input id="storeSearch" type="search" autocomplete="off" placeholder="Ҷустуҷӯи барнома..." aria-label="Search apps"><select id="storeCategory" class="store-filter" aria-label="Filter category"><option value="" data-i="allCategories">Ҳамаи категорияҳо</option><option value="Android" data-i="catAndroid">Android</option><option value="Tools" data-i="catTools">Tools</option><option value="Games" data-i="catGames">Games</option><option value="Builder" data-i="catBuilder">Builder</option><option value="Other" data-i="catOther">Other</option></select><span id="storeCount" class="store-count"></span></div><div id="storeCatalog" class="cards" style="margin-top:20px"></div></div></section>
+<div id="appDetails" class="details-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailName" hidden>
+ <div class="details-panel">
+  <button type="button" class="details-close" id="closeDetails" aria-label="Close">×</button>
+  <div class="icon details-icon">▣</div>
+  <h2 id="detailName"></h2>
+  <span id="detailCategory" class="store-category"></span>
+  <p id="detailDescription" class="details-description"></p>
+  <div class="details-meta"><span id="detailVersion"></span><span id="detailFile"></span></div>
+  <a id="detailDownload" class="btn primary" href="#">Download APK</a>
+ </div>
+</div>
+<section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow" data-i="contactEyebrow">БО МО ПАЙВАСТ ШАВЕД</div><h2 data-i="contactTitle">Биёед якҷоя созем</h2><p data-i="contactText">Барои ҳамкорӣ, пешниҳод ё савол метавонед бо мо тамос гиред.</p></div><div class="contact-grid"><div class="contact-card"><h3>TAJ BUILDER APP COMPANY</h3><p data-i="contactDesc">Ширкати технологӣ ва бренди маҳсулоти рақамӣ.</p><div class="contact-note" data-i="contactNote">Маълумоти расмии почтаи электронӣ ва шабакаҳои иҷтимоӣ баъд аз муайян шудан дар ин ҷо илова карда мешаванд.</div></div><div class="contact-card"><h3 data-i="missionTitle">Рисолати мо</h3><p data-i="missionText">Build • Create • Innovate • Grow</p><p data-i="missionDesc">Маҳсулоти муфид, таҷрибаи хуб ва рушди устувор.</p></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> TAJ BUILDER APP COMPANY</span><span>Build • Create • Innovate • Grow</span></div></footer>
+<script>
+const dict={
+tg:{navHome:"Асосӣ",navAbout:"Дар бораи мо",navServices:"Хизматҳо",navProducts:"Маҳсулот",navContact:"Тамос",eyebrow:"ШИРКАТИ ТЕХНОЛОГИЯ",heroText:"Мо идеяҳоро ба маҳсулоти рақамӣ табдил медиҳем. Сохтан, эҷод кардан, навоварӣ ва рушд — рисолати мост.",explore:"Маҳсулоти мо",contactUs:"Бо мо тамос гиред",aboutEyebrow:"ДАР БОРАИ ШИРКАТ",aboutTitle:"Технология барои идеяҳои бузург",aboutText:"TAJ BUILDER APP COMPANY бренди мустақилест, ки ба сохтани барномаҳо, абзорҳои рақамӣ ва хизматрасониҳои технологӣ равона шудааст.",check1:"Тарҳи муосир",check2:"Истифодаи осон",check3:"Рушди пайваста",check4:"Диққат ба амният",servicesEyebrow:"МО ЧӢ МЕСОЗЕМ",servicesTitle:"Хизматҳо ва имкониятҳо",servicesText:"Аз идея то маҳсулоти рақамӣ — қадам ба қадам.",service1:"Сохтани барномаҳо",service1d:"Барномаҳои Android ва абзорҳои рақамӣ барои вазифаҳои гуногун.",service2:"Builder Studio",service2d:"Муҳити корӣ барои сохтани лоиҳаҳо ва маҳсулоти вебӣ.",service3:"Мағозаи барномаҳо",service3d:"Платформаи оянда барои муаррифӣ ва паҳн кардани барномаҳо.",productsEyebrow:"МАҲСУЛОТИ МО",storeText:"Мағозаи шахсии мо дар ҳоли таҳия аст. Дар он барномаҳо, тавсиф, версияҳо ва имкони боргирии файлҳои санҷидашуда ҷой дода мешаванд.",searchPlaceholder:"Ҷустуҷӯи барнома...",allCategories:"Ҳамаи категорияҳо",catAndroid:"Android",catTools:"Абзорҳо",catGames:"Бозиҳо",catBuilder:"Builder",catOther:"Дигар",emptyCatalog:"Каталог ҳоло холӣ аст.",noResults:"Ягон барнома ёфт нашуд.",details:"Тафсилоти барнома",versionLabel:"Версия",fileLabel:"Файли APK",closeDetails:"Пӯшидан",downloadApp:"Зеркашии APK",comingSoon:"Барномаҳои дастрас",contactEyebrow:"БО МО ПАЙВАСТ ШАВЕД",contactTitle:"Биёед якҷоя созем",contactText:"Барои ҳамкорӣ, пешниҳод ё савол метавонед бо мо тамос гиред.",contactDesc:"Ширкати технологӣ ва бренди маҳсулоти рақамӣ.",contactNote:"Маълумоти расмии почтаи электронӣ ва шабакаҳои иҷтимоӣ баъд аз муайян шудан дар ин ҷо илова карда мешаванд.",missionTitle:"Рисолати мо",missionText:"Build • Create • Innovate • Grow",missionDesc:"Маҳсулоти муфид, таҷрибаи хуб ва рушди устувор."},
+ru:{navHome:"Главная",navAbout:"О компании",navServices:"Услуги",navProducts:"Продукты",navContact:"Контакты",eyebrow:"ТЕХНОЛОГИЧЕСКАЯ КОМПАНИЯ",heroText:"Мы превращаем идеи в цифровые продукты. Создавать, разрабатывать, внедрять инновации и расти — наша миссия.",explore:"Наши продукты",contactUs:"Связаться с нами",aboutEyebrow:"О КОМПАНИИ",aboutTitle:"Технологии для больших идей",aboutText:"TAJ BUILDER APP COMPANY — независимый бренд, ориентированный на разработку приложений, цифровых инструментов и технологических решений.",check1:"Современный дизайн",check2:"Простота использования",check3:"Постоянное развитие",check4:"Внимание к безопасности",servicesEyebrow:"ЧТО МЫ СОЗДАЁМ",servicesTitle:"Услуги и возможности",servicesText:"От идеи до цифрового продукта — шаг за шагом.",service1:"Разработка приложений",service1d:"Android-приложения и цифровые инструменты для разных задач.",service2:"Builder Studio",service2d:"Рабочая среда для создания проектов и веб-продуктов.",service3:"Магазин приложений",service3d:"Будущая платформа для представления и распространения приложений.",productsEyebrow:"НАШИ ПРОДУКТЫ",storeText:"Наш собственный магазин находится в разработке. В нём будут приложения, описания, версии и возможность скачивать проверенные файлы.",searchPlaceholder:"Поиск приложений...",allCategories:"Все категории",catAndroid:"Android",catTools:"Инструменты",catGames:"Игры",catBuilder:"Builder",catOther:"Другое",emptyCatalog:"Каталог пока пуст.",noResults:"Приложения не найдены.",details:"Подробнее о приложении",versionLabel:"Версия",fileLabel:"Файл APK",closeDetails:"Закрыть",downloadApp:"Скачать APK",comingSoon:"Доступные приложения",contactEyebrow:"СВЯЖИТЕСЬ С НАМИ",contactTitle:"Давайте создавать вместе",contactText:"Свяжитесь с нами по вопросам сотрудничества, предложений или вопросов.",contactDesc:"Технологическая компания и бренд цифровых продуктов.",contactNote:"Официальная электронная почта и ссылки на социальные сети будут добавлены после их определения.",missionTitle:"Наша миссия",missionText:"Build • Create • Innovate • Grow",missionDesc:"Полезные продукты, удобный опыт и устойчивое развитие."},
+en:{navHome:"Home",navAbout:"About",navServices:"Services",navProducts:"Products",navContact:"Contact",eyebrow:"TECHNOLOGY COMPANY",heroText:"We turn ideas into digital products. Build, create, innovate and grow — that is our mission.",explore:"Explore products",contactUs:"Contact us",aboutEyebrow:"ABOUT THE COMPANY",aboutTitle:"Technology for big ideas",aboutText:"TAJ BUILDER APP COMPANY is an independent brand focused on building apps, digital tools and technology services.",check1:"Modern design",check2:"Easy to use",check3:"Continuous improvement",check4:"Security-minded",servicesEyebrow:"WHAT WE BUILD",servicesTitle:"Services and capabilities",servicesText:"From idea to digital product — step by step.",service1:"App development",service1d:"Android apps and digital tools for different needs.",service2:"Builder Studio",service2d:"A workspace for creating projects and web products.",service3:"App marketplace",service3d:"A future platform to showcase and distribute applications.",productsEyebrow:"OUR PRODUCTS",storeText:"Our own store is in development. It will feature apps, descriptions, version information and downloads for reviewed files.",searchPlaceholder:"Search apps...",allCategories:"All categories",catAndroid:"Android",catTools:"Tools",catGames:"Games",catBuilder:"Builder",catOther:"Other",emptyCatalog:"The catalog is empty.",noResults:"No apps found.",details:"App details",versionLabel:"Version",fileLabel:"APK file",closeDetails:"Close",downloadApp:"Download APK",comingSoon:"Available apps",contactEyebrow:"GET IN TOUCH",contactTitle:"Let's build together",contactText:"Contact us about collaboration, suggestions or questions.",contactDesc:"A technology company and digital product brand.",contactNote:"Official email and social media links will be added once they are established.",missionTitle:"Our mission",missionText:"Build • Create • Innovate • Grow",missionDesc:"Useful products, great experiences and sustainable growth."}
+};
+function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(dict[lang][k])el.textContent=dict[lang][k]});const search=document.getElementById("storeSearch");if(search)search.placeholder=dict[lang].searchPlaceholder;localStorage.setItem("taj-lang",lang);if(window.storeItems)renderStoreItems()}
+const selector=document.getElementById("language");selector.value=localStorage.getItem("taj-lang")||"tg";setLang(selector.value);selector.addEventListener("change",e=>setLang(e.target.value));
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
+
+
+let storeItems=[];
+const storeEsc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderStoreItems(){
+ const host=document.getElementById("storeCatalog");
+ const lang=selector.value||"tg";
+ const words=dict[lang];
+ const q=(document.getElementById("storeSearch").value||"").trim().toLocaleLowerCase();
+ const category=document.getElementById("storeCategory").value;
+ const shown=storeItems.filter(p=>{
+  const text=(String(p.name||"")+" "+String(p.desc||"")).toLocaleLowerCase();
+  return text.includes(q)&&(!category||(p.category||"Other")===category);
+ });
+ document.getElementById("storeCount").textContent=storeItems.length?shown.length+" / "+storeItems.length:"";
+ if(!storeItems.length){host.innerHTML='<div class="card" style="grid-column:1/-1"><h3>TAJ BUILDER STORE</h3><p>'+words.emptyCatalog+'</p></div>';return;}
+ if(!shown.length){host.innerHTML='<div class="card" style="grid-column:1/-1"><p>'+words.noResults+'</p></div>';return;}
+ host.innerHTML=shown.map(p=>{
+  const cat=p.category||"Other";
+  const catKey={Android:"catAndroid",Tools:"catTools",Games:"catGames",Builder:"catBuilder",Other:"catOther"}[cat]||"catOther";
+  return '<article class="card" data-detail="'+storeEsc(p.id)+'" tabindex="0" role="group" aria-label="'+storeEsc(words.details)+': '+storeEsc(p.name)+'"><div class="icon">▣</div><h3>'+storeEsc(p.name)+'</h3><span class="store-category">'+words[catKey]+'</span><p>'+storeEsc(p.desc||'')+'</p><button type="button" class="btn primary" data-open-detail="'+storeEsc(p.id)+'">'+words.details+'</button></article>';
+ }).join('');
+}
+
+function openAppDetails(appId){
+ const p=storeItems.find(x=>x.id===appId);
+ if(!p)return;
+ const lang=selector.value||"tg";
+ const words=dict[lang];
+ const cat=p.category||"Other";
+ const catKey={Android:"catAndroid",Tools:"catTools",Games:"catGames",Builder:"catBuilder",Other:"catOther"}[cat]||"catOther";
+ document.getElementById("detailName").textContent=p.name||"";
+ document.getElementById("detailCategory").textContent=words[catKey]||cat;
+ document.getElementById("detailDescription").textContent=p.desc||"";
+ document.getElementById("detailVersion").textContent=words.versionLabel+": "+(p.version||"—");
+ document.getElementById("detailFile").textContent=words.fileLabel+": "+(p.apkName||"—");
+ document.getElementById("detailDownload").textContent=words.downloadApp;
+ document.getElementById("detailDownload").href="/download/"+encodeURIComponent(p.id);
+ document.getElementById("appDetails").hidden=false;
+ document.getElementById("closeDetails").focus();
+}
+function closeAppDetails(){document.getElementById("appDetails").hidden=true;}
+document.getElementById("storeCatalog").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-open-detail]");
+ const card=e.target.closest("[data-detail]");
+ if(btn){e.preventDefault();e.stopPropagation();openAppDetails(btn.dataset.openDetail);return;}
+ if(card)openAppDetails(card.dataset.detail);
+});
+document.getElementById("storeCatalog").addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-detail]")){
+  e.preventDefault();openAppDetails(e.target.dataset.detail);
+ }
+});
+document.getElementById("closeDetails").addEventListener("click",closeAppDetails);
+document.getElementById("appDetails").addEventListener("click",e=>{if(e.target.id==="appDetails")closeAppDetails();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAppDetails();});
+
+async function renderStoreCatalog(){
+ const host=document.getElementById("storeCatalog");
+ try{
+  const r=await fetch('/api/apps');
+  if(!r.ok)throw Error('Server error');
+  const items=await r.json();
+  storeItems=Array.isArray(items)?items:[];
+  renderStoreItems();
+ }catch(e){
+  host.innerHTML='<div class="card" style="grid-column:1/-1"><p>Сервер ҳоло дастрас нест.</p></div>';
+ }
+}
+document.getElementById("storeSearch").addEventListener("input",renderStoreItems);
+document.getElementById("storeCategory").addEventListener("change",renderStoreItems);
+document.getElementById("year").textContent=new Date().getFullYear();
+renderStoreCatalog();
+
+</script>
+</body></html>
