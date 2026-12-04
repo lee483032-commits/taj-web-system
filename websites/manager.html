@@ -1,1 +1,45 @@
-
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites Manager</title>
+<style>
+body{margin:0;background:#0b1220;color:white;font-family:Arial;padding:20px}
+h2{color:#38bdf8}
+input,button{padding:12px;border:0;border-radius:8px;margin:5px}
+input{background:#1e293b;color:white}
+button{background:#0284c7;color:white}
+.card{background:#17243a;padding:15px;margin:12px 0;border-radius:10px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<h2>TAJ BUILDER — Websites Manager</h2>
+<input id="name" placeholder="Номи сомона">
+<button onclick="createSite()">Сохтани сомона</button>
+<div id="list"></div>
+<script>
+async function load(){
+ const r=await fetch('/api/sites');
+ const data=await r.json();
+ document.getElementById('list').innerHTML=data.map(s=>
+ `<div class="card"><b>${s.name}</b><br>
+ <a href="/site/${encodeURIComponent(s.id)}/" target="_blank">Кушодани сомона</a></div>`
+ ).join('');
+}
+async function createSite(){
+ const name=document.getElementById('name').value.trim();
+ if(!name)return alert('Номи сомонаро навис');
+ const r=await fetch('/api/sites',{method:'POST',
+ headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({name})});
+ const d=await r.json();
+ if(!r.ok)return alert(d.error);
+ document.getElementById('name').value='';
+ load();
+}
+load();
+</script>
+</body>
+</html>
