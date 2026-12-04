@@ -15,7 +15,7 @@ for folder in (WEBROOT, DATA, UPLOADS, FILE_DIR):
 if not SITES.exists():
     SITES.write_text("[]", encoding="utf-8")
 
-HOST = os.environ.get("HOST", "127.0.0.1")
+HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8090"))
 
 def read_sites():
