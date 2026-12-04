@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAJ FILE MANAGER</title>
+<style>
+body{background:#0b1220;color:white;font-family:Arial;padding:20px}
+h2{color:#38bdf8}
+.card{background:#17243a;padding:18px;border-radius:12px;margin:12px 0}
+button{background:#0284c7;color:white;border:0;padding:12px;border-radius:8px}
+input{padding:10px;max-width:100%}
+</style>
+</head>
+<body>
+<h2>TAJ BUILDER — FILE MANAGER</h2>
+<div class="card">
+<h3>Бор кардани файл</h3>
+<input type="file" id="file">
+<button onclick="upload()">Бор кардан</button>
+</div>
+<div class="card">
+<h3>Файлҳои нигоҳдошташуда</h3>
+<div id="files">Бор шуда истодааст...</div>
+</div>
+<script>
+async function load(){
+ const r=await fetch('/api/files');
+ const d=await r.json();
+ const box=document.getElementById('files');
+ box.replaceChildren();
+
+ if(!d.length){
+  box.textContent='Ҳоло файл нест';
+  return;
+ }
+
+ d.forEach(f=>{
+  const row=document.createElement('p');
+  row.append(document.createTextNode(f.name+' — '+f.size+' байт '));
+
+  const a=document.createElement('a');
+  a.href='/api/download/'+encodeURIComponent(f.name);
+  a.textContent='Зеркашӣ';
+
+  const b=document.createElement('button');
+  b.textContent='Нест кардан';
+  b.onclick=()=>deleteFile(f.name);
+
+  row.append(a,document.createTextNode(' '),b);
+  box.append(row);
+ });
+}
+
+async function deleteFile(name){
+ if(!confirm('Файли '+name+'-ро нест мекунӣ?'))return;
+
+ const r=await fetch('/api/delete',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({name:name})
+ });
+
+ const d=await r.json();
+ if(!r.ok)return alert(d.error||'Хато');
+
+ alert('Файл нест карда шуд');
+ load();
+}
+
+async function upload(){
+ const f=document.getElementById('file').files[0];
+ if(!f)return alert('Файл интихоб кун');
+ if(f.size>15*1024*1024)return alert('Ҳадди файл 15 MB аст');
+ const data=new FormData();
+ data.append('file',f);
+ const r=await fetch('/api/files',{method:'POST',body:data});
+ const d=await r.json();
+ if(!r.ok)return alert(d.error||'Хато');
+ alert('Файл бор карда шуд');
+ load();
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: taj-web-system
+    runtime: python
+    buildCommand: "python -m compileall -q ."
+    startCommand: "python server.py"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
